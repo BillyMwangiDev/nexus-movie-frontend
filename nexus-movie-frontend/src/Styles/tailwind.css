@@ -1,0 +1,51 @@
+@import 'tailwindcss' source(none);
+@source '../**/*.{js,ts,jsx,tsx}';
+@import 'tw-animate-css';
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50 transition-colors duration-200;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    /* Hide scrollbar on mobile but keep functionality */
+    -ms-overflow-style: none;
+    scrollbar-width: thin;
+  }
+
+  /* Cinematic Typography */
+  h1, h2, h3 {
+    @apply tracking-tighter font-bold;
+  }
+}
+
+@layer utilities {
+  /* Glassmorphism utility for headers and modals */
+  .glass {
+    @apply backdrop-blur-xl bg-background/70 border-b border-white/5;
+  }
+
+  /* The movie poster "Hover Glow" */
+  .poster-glow {
+    @apply hover:shadow-[0_0_30px_rgba(34,197,94,0.3)] hover:scale-[1.02] transition-all duration-300;
+  }
+
+  /* Gradient for Hero images to fade into content */
+  .hero-fade {
+    background: linear-gradient(to top, var(--background) 0%, transparent 100%);
+  }
+}
+
+/* Customizing the Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/20 rounded-full hover:bg-primary/50 transition-colors;
+}
